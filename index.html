@@ -1,574 +1,288 @@
-<!DOCTYPE html>
-<html lang="az">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stomatologiya Baku</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #0a0a0f;
-            --accent: #e63946;
-            --accent2: #1d3557;
-            --font-heading: 'Caveat', cursive;
-            --font-body: 'Manrope', sans-serif;
-            --surface: #12121a;
-            --card: #1a1a24;
-            --border: #2a2a3a;
-        }
+<!doctype html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smile &amp; Soul · Bakı · Stomatologiya</title>
+<meta name="description" content="Müayinədən başlayın və ya sizə lazım olan prosedurları seçin. Təxmini məbləği dərhal görəcəksiniz.">
+<meta name="theme-color" content="#f6faf8">
+<link rel="icon" href="data:,">
+<style>:root{--bg:#f6faf8;--fg:#103d3a;--accent:#006d65;--surface:#ffffff;--soft:#dceeea;--on:#fff;--round:16px;--line:color-mix(in srgb,var(--fg) 22%,transparent);--cols:3}
 
-        [data-lang="ru"] :root { --accent: #ff6b6b; }
-        [data-lang="en"] :root { --accent: #ff8c42; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;font:16px/1.54 'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a,button,select,input{color:inherit;font:inherit}
+a{text-decoration:none}button,select{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap{width:min(1200px,90%);margin-inline:auto}
+header,footer,.langs,.row,.total,.links a,nav{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{min-height:84px}.brand{font-size:clamp(1.15rem,2vw,1.62rem);font-weight:700;letter-spacing:-.05em}
+nav{gap:2rem;margin-left:auto;margin-right:1.6rem;font-size:.94rem}
+nav a:hover,footer a:hover{color:var(--accent)}
+.langs{gap:2px}.langs button{font-size:.83rem;font-weight:600;background:none;border:none;padding:10px;min-width:38px;border-radius:var(--round)}
+.langs [aria-pressed=true]{color:var(--on);background:var(--accent)}
+.hero{position:relative;min-height:min(680px,79svh);display:grid;align-items:center;isolation:isolate}
+img{display:block;width:100%;object-fit:cover}.hero img{position:absolute;height:100%;inset:0;z-index:-2;object-position:center}
+.hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a0909ed 0%,#0b0b0c99 35%,transparent 80%),linear-gradient(0deg,#0005,transparent 70%)}
+.copy{padding:5.6rem 0;width:46%;max-width:590px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-weight:540;line-height:1.03;letter-spacing:-.046em;text-wrap:balance}
+h1{font-size:clamp(3rem,5.8vw,5.6rem);margin:20px 0}h2{font-size:clamp(2rem,4.1vw,4.1rem);margin-bottom:1.5rem}
+.eyebrow{font-size:.79rem;font-weight:700;color:var(--accent);letter-spacing:.13em;text-transform:uppercase}
+.lede{font-size:clamp(1.02rem,1.35vw,1.25rem);max-width:40ch;margin:0 0 2rem}
+.btn{display:inline-flex;justify-content:space-between;gap:1.7em;align-items:center;border-radius:var(--round);padding:1rem 1.5rem;background:var(--accent);color:var(--on);font-weight:650;transition:transform .22s}
+.btn:hover{transform:translateY(-2px)}.btn:after{content:"↘";font-size:1.3em;line-height:1}
+.dental .hero,.pilates .hero,.agency .hero{width:min(1200px,90%);margin:1.2rem auto 0;min-height:0}
+.dental .hero:after,.pilates .hero:after,.agency .hero:after{display:none}
+:is(.dental,.pilates,.agency) .hero .wrap{width:100%}
+:is(.dental,.pilates,.agency) .hero img{inset:0 0 0 auto;width:51%;border-radius:var(--round)}
+.dental .hero img{border-radius:120px 20px 20px 20px;object-position:55%}
+.pilates .hero img{border-radius:44% 44% 6px 6px}
+.barbershop h1,.barbershop h2,.barbershop .brand,.pilates h1,.pilates h2,.pilates .brand{font-family:Georgia,serif;font-weight:400}
+.detailing h1,.agency h1,.detailing h2{font-weight:750;letter-spacing:-.065em}
+.detailing .hero{align-items:end;min-height:clamp(540px,47vw,780px)}
+.detailing .hero:after{background:linear-gradient(0deg,#06070aeb,transparent 85%),linear-gradient(90deg,#080809e6,transparent 64%)}
+.detailing .copy{padding-bottom:3.3rem}
+.agency .hero img{object-position:45%;height:88%;top:6%}
+.agency .brand{letter-spacing:.1em}
+#order,#gallery{margin-block:clamp(4.8rem,9vw,9rem)}
+#order{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);align-items:start;gap:7%}
+.intro,.note,small,footer{opacity:.82}.intro{max-width:54ch;margin-bottom:1.6rem}
+.ticket{padding:clamp(1.2rem,3.3vw,2.8rem);background:var(--surface);border:1px solid var(--line);position:sticky;top:24px;border-radius:var(--round)}
+.ticket h3{font-size:1.5rem}.summary{padding:0;list-style:none;max-height:11rem;overflow:auto}
+.summary li{padding:.4rem 0;font-size:.94rem;display:flex;justify-content:space-between;gap:12px}
+.total{border-top:1px solid var(--line);padding:1.25rem 0}.total output{font-size:1.6rem;font-weight:650}
+output,b{white-space:nowrap}.wa{width:100%}.wa:after,.links a:after{content:'↗'}
+.wa[aria-disabled=true]{opacity:.52;cursor:default;transform:none}.note{font-size:.88rem;margin-top:.9rem}
+.row{padding:1.1rem .8rem;border-top:1px solid var(--line);cursor:pointer}
+.row:last-child{border-bottom:1px solid var(--line)}.row:hover,.row:has(:checked){background:var(--soft)}
+.row span{flex:1}.row small{display:block;margin-top:5px}
+.row input{width:21px;height:21px;margin:0;accent-color:var(--accent);flex:none;cursor:pointer}
+.agency .row{padding:1.45rem 1.1rem}.agency .row b,.agency .row strong{font-size:1.3rem}
+.pickers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:1rem;margin:1rem 0}
+select,input:not([type=radio],[type=checkbox]){padding:.72rem .55rem;border-radius:8px;background:var(--surface);border:1px solid var(--line);display:block;width:100%;min-width:0;margin-top:6px}
+.pickers label{min-width:0}.ticket button{border:0;border-bottom:1px solid currentColor;background:none;padding:0;font-size:.9rem}
+.photos{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(1rem,2vw,2rem)}
+.photos img{border-radius:var(--round);aspect-ratio:4/3}
+.dental .photos img{aspect-ratio:4/5;object-position:50% 18%}
+.barbershop .photos img{aspect-ratio:1/1;object-position:50% 18%}
+figcaption{margin-top:.85rem;font-size:1.12rem}
+.pilates #gallery,.agency #gallery{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.links a{border-top:1px solid var(--line);padding:1rem 0;font-size:1.1rem}.links a:hover{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:2rem 0 2.7rem;flex-wrap:wrap;font-size:.93rem}
+footer p{margin-top:.35rem}footer strong{font-size:1.1rem}
+@media(max-width:900px){nav{display:none}.hero .copy{padding-block:3rem}.copy h1{font-size:clamp(2.65rem,6.1vw,4rem)}#order{gap:4%}}
+@media(max-width:740px){
+header{min-height:66px}.hero .copy{overflow-wrap:anywhere}h2{overflow-wrap:anywhere}
+.agency .copy h1{letter-spacing:-.055em}.agency .brand{letter-spacing:.08em}.brand{font-size:1.06rem}.langs button{padding:9px 7px;min-width:34px}
+body .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0!important;width:100%;margin:0 auto!important}
+body .hero img,:is(.pilates,.dental,.agency) .hero img{position:static;width:100%;height:auto;aspect-ratio:16/10;border-radius:0}
+body .hero:after{display:none}.hero .copy{padding:1.65rem 0 0;width:100%}
+.dental .hero img,.pilates .hero img{border-radius:2rem 2rem 6px 6px}.agency .hero img{border-radius:10px}
+h1{margin:.8rem 0}.copy h1{font-size:clamp(2.45rem,10vw,3.7rem)}
+.lede{margin:0 0 1.3rem}.eyebrow{font-size:.72rem}
+#order,.pilates #gallery,.agency #gallery{display:block}.ticket{margin-top:1.6rem;position:static}.photos{grid-template-columns:1fr}
+#order,#gallery{margin-block:3.7rem}.row{padding:1rem .3rem;gap:.6rem}.agency .row{padding:.9rem .6rem}.agency .row b{font-size:1.08rem}
+.photos img{max-height:460px}.photo:first-child{margin-top:0}.photos figure{margin-top:1rem}
+footer{display:grid}.btn{padding:.95rem 1.15rem}.pickers{grid-template-columns:repeat(2,minmax(0,1fr))}.pickers label:only-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body class="dental" id="top">
+<header class="wrap"><a href="#top" class="brand">Smile &amp; Soul</a>
+<nav><a href="#gallery" data-i="5"></a><a href="#order" data-i="4"></a><a href="#contact" data-i="contact"></a></nav>
+<div class="langs" role="group" aria-label="Dil / Язык / Language"><button data-lang="az">AZ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></header>
+<main>
+<section class="hero"><img src="./assets/hero.jpg" srcset="./assets/screen/hero.jpg 1920w, ./assets/hero.jpg 7680w" sizes="(max-width: 740px) 95vw, (max-width: 1200px) 80vw, 100vw" data-alt="0" alt="Stomatoloji kabinet" fetchpriority="high" decoding="async">
+<div class="wrap"><div class="copy"><p class="eyebrow" data-i="0">Bakı · Stomatologiya</p><h1 data-i="1">Diş həkiminə qəbul</h1>
+<p class="lede" data-i="2">Müayinədən başlayın və ya sizə lazım olan prosedurları seçin. Təxmini məbləği dərhal görəcəksiniz.</p>
+<a class="btn" href="#order" data-i="3">Qiyməti hesabla</a></div></div></section>
+<div class="wrap">
+<section id="order">
+<div><h2 data-i="4">Qəbulun qiyməti</h2><p class="intro" data-i="6"></p>
+<form id="form"><div id="serviceList"></div></form></div>
+<aside class="ticket"><div style="display:flex;justify-content:space-between;gap:.75rem"><h3 data-i="check"></h3><button id="reset" data-i="clear"></button></div>
+<ul class="summary"></ul><div class="total"><span data-i="total"></span><output id="amount" aria-live="polite">0 ₼</output></div>
+<a class="btn wa" id="whatsapp" target="_blank" rel="noopener noreferrer" data-i="wa"></a>
+<p class="note" data-i="note"></p></aside></section>
+<section id="gallery"><div><h2 data-i="5">Müayinə və müalicə</h2></div><div class="photos"><figure><img src="./assets/doctor1.jpg" srcset="./assets/screen/doctor1.jpg 1152w, ./assets/doctor1.jpg 5760w" sizes="(max-width: 740px) 90vw, 33vw" data-alt="1" alt="Stomatoloq" loading="lazy" decoding="async"><figcaption data-alt-label="1">Stomatoloq</figcaption></figure><figure><img src="./assets/doctor2.jpg" srcset="./assets/screen/doctor2.jpg 1152w, ./assets/doctor2.jpg 5760w" sizes="(max-width: 740px) 90vw, 33vw" data-alt="2" alt="Ortodont" loading="lazy" decoding="async"><figcaption data-alt-label="2">Ortodont</figcaption></figure><figure><img src="./assets/smile.jpg"  data-alt="3" alt="Estetik stomatologiya" loading="lazy" decoding="async"><figcaption data-alt-label="3">Estetik stomatologiya</figcaption></figure></div></section>
+</div></main>
+<footer class="wrap" id="contact"><div><strong data-i="contact"></strong><p>WhatsApp · <span data-i="number">Nömrə 5 dəqiqəyə qoşulur</span></p></div>
+<span data-i="demo"></span><a href="#top"><span data-i="top"></span> ↑</a></footer>
+<script>
+const config={
+  "key": "dental",
+  "brand": "Smile & Soul",
+  "palette": [
+    "#f6faf8",
+    "#103d3a",
+    "#006d65",
+    "#ffffff",
+    "#dceeea",
+    "#fff"
+  ],
+  "copy": [
+    "Bakı · Stomatologiya|Стоматология в Баку|Baku · Dentistry",
+    "Diş həkiminə qəbul|Приём у стоматолога|A visit to the dentist",
+    "Müayinədən başlayın və ya sizə lazım olan prosedurları seçin. Təxmini məbləği dərhal görəcəksiniz.|Начните с осмотра или выберите нужные процедуры. Сразу увидите примерную стоимость приёма.|Start with an exam or select the procedures you need for an estimate.",
+    "Qiyməti hesabla|Рассчитать стоимость|Estimate my visit",
+    "Qəbulun qiyməti|Стоимость приёма|Visit estimate",
+    "Müayinə və müalicə|Осмотр и лечение|Care at the clinic",
+    "Yekun qiyməti müayinədən sonra həkimlə dəqiqləşdirin.|Окончательную стоимость уточните у врача после осмотра.|Confirm the final cost with your dentist after the exam.",
+    "Salam! Qəbul üçün uyğun vaxtı dəqiqləşdirmək istəyirəm.|Здравствуйте! Подскажите, когда можно прийти на приём?|Hello! When could I come in for an appointment?"
+  ],
+  "photos": [
+    [
+      "hero",
+      "Stomatoloji kabinet|Стоматологический кабинет|Dental suite"
+    ],
+    [
+      "doctor1",
+      "Stomatoloq|Врач-стоматолог|General dentist"
+    ],
+    [
+      "doctor2",
+      "Ortodont|Врач-ортодонт|Orthodontist"
+    ],
+    [
+      "smile",
+      "Estetik stomatologiya|Эстетическая стоматология|Cosmetic dentistry"
+    ]
+  ],
+  "items": [
+    [
+      45,
+      "İlkin müayinə|Первичный осмотр|First consultation"
+    ],
+    [
+      120,
+      "Dişlərin peşəkar təmizlənməsi|Профессиональная чистка|Professional cleaning"
+    ],
+    [
+      85,
+      "Diş plombu|Пломба|Filling"
+    ],
+    [
+      350,
+      "Kompozit vinir|Композитный винир|Composite veneer"
+    ],
+    [
+      950,
+      "Keramik vinir|Керамический винир|Porcelain veneer"
+    ],
+    [
+      1800,
+      "Metal breketlər|Металлические брекеты|Metal braces"
+    ],
+    [
+      2400,
+      "Keramik breketlər|Керамические брекеты|Ceramic braces"
+    ],
+    [
+      2800,
+      "Bir implant|Один имплант|Single implant"
+    ],
+    [
+      4800,
+      "İmplant üzərində körpü|Мост на имплантах|Implant bridge"
+    ]
+  ],
+  "options": []
+};
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { font-size: 16px; }
-        @media (prefers-reduced-motion: reduce) { * { animation-duration: 0s !important; transition-duration: 0s !important; } }
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const {key,items,copy,options}=config;
+const langs=['az','ru','en'],langKey=key+'.lang.v3',params=new URLSearchParams(location.search);
+let lang=params.get('lang');
+if(!langs.includes(lang))try{lang=localStorage.getItem(langKey)}catch{}
+if(!langs.includes(lang))lang='az';
+const t=s=>s.split('|')[langs.indexOf(lang)];
+const money=n=>(Math.round(n*100)/100).toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:2})+' ₼';
+const single=['agency','pilates'].includes(key);
+const basket=new Set(single?[0]:[]);
+const labels={
+contact:'Əlaqə|Контакты|Contact',
+number:'Nömrə 5 dəqiqəyə qoşulur|Номер подключается за 5 минут|Number connected in 5 minutes',
+check:'Seçiminiz|Ваш выбор|Your selection', total:'Cəmi|Итого|Total',
+clear:'Sıfırla|Сбросить|Reset',empty:'Xidmət seçin|Выберите услугу|Select a service',
+wa:'WhatsApp-da yaz|Написать в WhatsApp|Open WhatsApp',
+note:'WhatsApp-da alıcını seçib mesajı yoxlayın.|В WhatsApp выберите получателя и проверьте текст.|Select a recipient and review the draft in WhatsApp.',
+demo:'Nümunə sayt · Qiymətlər şərtidir|Демонстрационный сайт · Цены для примера|Sample site · Illustrative prices',
+top:'Yuxarı|Наверх|Back to top',
+visits:'Ayda məşq sayı|Занятий в месяц|Classes per month',term:'Ay sayı|Срок в месяцах|Months',
+date:'İstədiyiniz tarix|Желаемая дата|Preferred date',time:'Saat|Время|Time',
+per:'Ayda|В месяц|Per month',minutes:'dəq.|мин|min',
+};
+const car=key==='detailing',fit=key==='pilates',barber=key==='barbershop',agency=key==='agency';
+const duration=[40,25,55,30,20,30,15,40,45,25,30,90];
+function render(){
+ document.documentElement.lang=lang;
+ document.title=config.brand+' · '+t(copy[0]);
+ all('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+ all('[data-i]').forEach(e=>e.textContent=t(copy[e.dataset.i]||labels[e.dataset.i]));
+ all('[data-alt]').forEach((el)=>el.alt=t(config.photos[el.dataset.alt][1]));
+ all('[data-alt-label]').forEach(el=>el.textContent=t(config.photos[el.dataset.altLabel][1]));
+ all('[data-site]').forEach(a=>{a.textContent=t(a.dataset.title);a.href='https://ferid-agazade.github.io/'+a.dataset.site+'-baku/?lang='+lang});
+ if(car){
+   $('#carLabel').textContent=t(options[0]);
+   all('#car option').forEach((op,i)=>op.textContent=t(options[i+1])+['',' × 1.3',' × 1.5'][i])
+ }
+ $('#serviceList').innerHTML=items.map(([cost,name],i)=>{
+   const detail=agency?t(options[i]):barber?duration[i]+' '+t(labels.minutes):'';
+   return `<label class="row"><input name="service" type="${single?'radio':'checkbox'}" value="${i}" ${basket.has(i)?'checked':''}><span><strong>${t(name)}</strong>${detail?'<small>'+detail+'</small>':''}</span><b></b></label>`
+ }).join('');
+ calculate()
+}
+function calculate(){
+ const factor=car?Number($('#car').value):1, entries=[],lines=[t(copy[7])];
+ if(car){entries.push(t(options[1+$('#car').selectedIndex]))}
+ let total=0,mins=0;
+ all('.row').forEach((row,i)=>{
+   const [base,name]=items[i],cost=base*factor;
+   row.querySelector('b').textContent=money(cost);
+   if(!basket.has(i))return;
+   total+=cost;mins+=duration[i]||0;
+   entries.push(t(name)+' · '+money(cost))
+ });
+ if(fit){
+  const trial=basket.has(3);
+  $('#plan').hidden=trial;$('#plan').style.display=trial?'none':'';
+  if(!trial){
+    const visits=+$('#visits').value,term=+$('#term').value;
+    const monthly=total*visits*({4:1,8:.95,12:.90})[visits]*({1:1,3:.95,6:.90,12:.85})[term];
+    total=Math.round(monthly*term*100)/100;
+    entries.push(t(labels.visits)+' · '+visits,t(labels.term)+' · '+term,t(labels.per)+' · '+money(monthly))
+  }
+ }
+ if(barber){
+  if(mins)entries.push(mins+' '+t(labels.minutes));
+  for(const id of ['date','time'])if($('#'+id).value)entries.push(t(labels[id])+' · '+$('#'+id).value)
+ }
+ const summary=$('.summary');
+ summary.replaceChildren();
+ for(const txt of basket.size?entries:[t(labels.empty)]){
+  let li=document.createElement('li');li.textContent=txt;summary.append(li)
+ }
+ $('#amount').textContent=money(total);
+ lines.push(...entries,t(labels.total)+' '+money(total));
+ const wa=$('#whatsapp'),can=basket.size>0 && $('#form').checkValidity();
+ wa.setAttribute('aria-disabled',String(!can));
+ if(can)wa.href='https://wa.me/?text='+encodeURIComponent(lines.join('\n'));else wa.removeAttribute('href')
+}
+if(barber){
+ $('#date').min=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Baku'}).format(new Date())
+}
+$('#form').addEventListener('input',e=>{
+ const el=e.target;
+ if(el.name==='service'){
+  const n=Number(el.value);if(single)basket.clear();if(el.checked)basket.add(n);else basket.delete(n)
+ }
+ calculate()
+});
+$('#form').onsubmit=e=>e.preventDefault();
+$('#reset').onclick=()=>{basket.clear();if(single)basket.add(0);$('#form').reset();render()};
+all('[data-lang]').forEach(b=>b.onclick=()=>{
+ lang=b.dataset.lang;
+ try{localStorage.setItem(langKey,lang);const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url)}catch{}
+ render()
+});
+render();
 
-        body {
-            font-family: var(--font-body);
-            background: var(--bg);
-            color: #e0e0e0;
-            line-height: 1.6;
-        }
-
-        header {
-            padding: 2rem;
-            text-align: center;
-        }
-
-        h1 {
-            font-family: var(--font-heading);
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-        }
-
-        .calc-wrapper {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 2rem;
-            background: var(--surface);
-            border-radius: 12px;
-            border: 1px solid var(--border);
-        }
-
-        .calc-box {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        h2 {
-            font-family: var(--font-heading);
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        select {
-            padding: 0.6rem 1rem;
-            font-family: var(--font-body);
-            font-size: 0.95rem;
-            background: var(--card);
-            color: #e0e0e0;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            cursor: pointer;
-            appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 0.8rem center;
-        }
-
-        select:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .total {
-            font-family: var(--font-heading);
-            font-size: 1rem;
-            text-align: right;
-        }
-
-        .calc-book-btn {
-            padding: 0.8rem 1.2rem;
-            background: var(--accent);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-family: var(--font-body);
-            font-size: 0.95rem;
-            cursor: pointer;
-            align-self: center;
-            width: 100%;
-            max-width: 200px;
-        }
-
-        .calc-book-btn:hover { opacity: 0.9; }
-
-        .procedures-section {
-            max-width: 800px;
-            margin: 3rem auto;
-            padding: 2rem;
-            background: var(--surface);
-            border-radius: 12px;
-            border: 1px solid var(--border);
-        }
-
-        .procedures-section h2 {
-            text-align: center;
-            margin-bottom: 1.5rem;
-            color: var(--accent);
-        }
-
-        .procedures-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-        }
-
-        .proc-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1rem;
-            text-align: center;
-        }
-
-        .proc-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-
-        .proc-card .price {
-            font-family: var(--font-heading);
-            color: var(--accent);
-            margin-top: 0.5rem;
-            font-size: 1.1rem;
-        }
-
-        .doctors-section {
-            max-width: 800px;
-            margin: 3rem auto;
-            padding: 2rem;
-            background: var(--surface);
-            border-radius: 12px;
-            border: 1px solid var(--border);
-        }
-
-        .doctors-section h2 {
-            text-align: center;
-            margin-bottom: 2rem;
-            color: var(--accent);
-        }
-
-        .doctors-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .doctor-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1.5rem;
-            text-align: center;
-        }
-
-        .doctor-card h4 {
-            font-family: var(--font-heading);
-            margin-bottom: 0.5rem;
-        }
-
-        .doctor-card p {
-            font-size: 0.9rem;
-            color: #aaa;
-            margin-bottom: 0.3rem;
-        }
-
-        .doctor-card p strong { color: var(--accent); }
-
-        .cases-section {
-            max-width: 800px;
-            margin: 3rem auto;
-            padding: 2rem;
-            background: var(--surface);
-            border-radius: 12px;
-            border: 1px solid var(--border);
-        }
-
-        .cases-section h2 {
-            text-align: center;
-            margin-bottom: 1.5rem;
-            color: var(--accent);
-        }
-
-        .cases-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-        }
-
-        .case-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            overflow: hidden;
-            aspect-ratio: 4/3;
-        }
-
-        .case-card img {
-            width: 100%;
-            height: 60%;
-            object-fit: cover;
-            background: var(--border);
-        }
-
-        .case-info {
-            padding: 0.75rem;
-        }
-
-        .case-info h3 {
-            font-family: var(--font-heading);
-            margin-bottom: 0.25rem;
-        }
-
-        .case-info p {
-            font-size: 0.9rem;
-            color: #aaa;
-        }
-
-        footer {
-            padding: 2rem;
-            text-align: center;
-            color: #666;
-            font-size: 0.9rem;
-        }
-
-        footer p { margin-bottom: 0.5rem; }
-
-        .location-card strong { color: var(--accent); }
-
-        /* Language switcher */
-        .lang-switcher {
-            position: fixed;
-            top: 2rem;
-            right: 2rem;
-            z-index: 100;
-        }
-
-        .lang-switcher button {
-            margin: 0 0.3rem;
-            padding: 0.4rem 0.8rem;
-            background: var(--card);
-            color: #e0e0e0;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            font-family: var(--font-body);
-            font-size: 0.85rem;
-            cursor: pointer;
-        }
-
-        .lang-switcher button.active { background: var(--accent); color: white; }
-
-        /* WhatsApp floating button */
-        .wa-btn {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            z-index: 100;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.8rem 1.2rem;
-            background: #25d366;
-            color: white;
-            text-decoration: none;
-            border-radius: 20px;
-            font-family: var(--font-body);
-            font-size: 0.9rem;
-        }
-
-        .wa-btn:hover { opacity: 0.9; }
-
-        @media (max-width: 600px) {
-            .lang-switcher { display: none; }
-            .wa-btn { bottom: 1rem; right: 1rem; }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- Language switcher -->
-    <div class="lang-switcher" id="lang-switcher">
-        <button data-lang="az" class="active">AZ</button>
-        <button data-lang="ru">RU</button>
-        <button data-lang="en">EN</button>
-    </div>
-
-    <header>
-        <h1>All for healthy teeth in professional hands</h1>
-        <div class="calc-wrapper">
-            <h2>Consultation</h2>
-            <div class="calc-box">
-                <select id="category-select">
-                    <option value="implants">Implants</option>
-                    <option value="veneers">Veneers</option>
-                    <option value="ortho">Orthodontics</option>
-                    <option value="therapy">Therapeutic</option>
-                </select>
-                <select id="procedure-select" disabled>
-                    <option value="">Seçin...</option>
-                </select>
-                <select id="material-select" disabled>
-                    <option value="">Əlavə seçin</option>
-                </select>
-                <div class="total">Toplam: 0 ₼</div>
-                <button class="calc-book-btn">Book in WhatsApp</button>
-            </div>
-        </div>
-    </header>
-
-    <main>
-        <section class="procedures" id="procedures-section">
-            <h2>Procedures</h2>
-            <div class="procedures-grid">
-                <div class="proc-card">
-                    <h3>Single implant</h3>
-                    <div class="price">2800 ₼</div>
-                </div>
-                <div class="proc-card">
-                    <h3>Implant bridge</h3>
-                    <div class="price">4800 ₼</div>
-                </div>
-                <div class="proc-card">
-                    <h3>Composite veneers</h3>
-                    <div class="price">350 ₼</div>
-                </div>
-                <div class="proc-card">
-                    <h3>Porcelain veneers</h3>
-                    <div class="price">950 ₼</div>
-                </div>
-                <div class="proc-card">
-                    <h3>Metal braces</h3>
-                    <div class="price">1800 ₼</div>
-                </div>
-                <div class="proc-card">
-                    <h3>Ceramic braces</h3>
-                    <div class="price">2400 ₼</div>
-                </div>
-                <div class="proc-card">
-                    <h3>Consultation</h3>
-                    <div class="price">45 ₼</div>
-                </div>
-                <div class="proc-card">
-                    <h3>AirFlow cleaning</h3>
-                    <div class="price">120 ₼</div>
-                </div>
-                <div class="proc-card">
-                    <h3>Filling</h3>
-                    <div class="price">85 ₼</div>
-                </div>
-            </div>
-        </section>
-
-        <section class="doctors" id="doctors-section">
-            <h2>Dental Clinic Baku</h2>
-            <div class="doctors-grid">
-                <div class="doctor-card">
-                    <h4>Rza Gusaynov</h4>
-                    <p><strong>Specialty:</strong> Implantologist</p>
-                    <p><strong>Experience:</strong> 12 years</p>
-                    <p>Implants and ceramics</p>
-                </div>
-                <div class="doctor-card">
-                    <h4>Elnur Aliyev</h4>
-                    <p><strong>Specialty:</strong> Surgeon</p>
-                    <p><strong>Experience:</strong> 9 years</p>
-                    <p>Extractions and cosmetology</p>
-                </div>
-                <div class="doctor-card">
-                    <h4>Leyla Gadzhieva</h4>
-                    <p><strong>Specialty:</strong> Orthodontist</p>
-                    <p><strong>Experience:</strong> 7 years</p>
-                    <p>Braces and Invisalign</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="cases" id="cases-section">
-            <h2>Cases</h2>
-            <div class="cases-grid">
-                <article class="case-card">
-                    <img src="assets/case-1.jpg" alt="Case" loading="lazy">
-                    <div class="case-info">
-                        <h3>AirFlow чистка + пломбирование</h3>
-                        <p>1 325 ₼</p>
-                    </div>
-                </article>
-                <article class="case-card">
-                    <img src="assets/case-2.jpg" alt="Case" loading="lazy">
-                    <div class="case-info">
-                        <h3>Двух этапный имплант</h3>
-                        <p>4 800 ₼</p>
-                    </div>
-                </article>
-                <article class="case-card">
-                    <img src="assets/case-3.jpg" alt="Case" loading="lazy">
-                    <div class="case-info">
-                        <h3>Veneers</h3>
-                        <p>6 шт. кераміка</p>
-                        <p>5 700 ₼</p>
-                    </div>
-                </article>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="location-card">
-            <p><strong>Address:</strong> ul. Izmir 15, Port Baku Medical Center</p>
-            <p><strong>Hours:</strong> Mo-Sa 09:00-20:00</p>
-            <a href="tel:+994505553322" class="phone-link">+994 50 555 33 22</a>
-        </div>
-    </footer>
-
-    <a href="https://wa.me/?text=Salam! Mən stomatologiya haqqında məlumat istəyirəm. Məbləq: 0 ₼. Nömrе connects in 5 dəqiqə" class="wa-btn" target="_blank" id="wa-btn">Contact us</a>
-
-    <script>
-        const i18n = {
-            "title": "Dental Clinic Baku",
-            "subtitle": "All for healthy teeth in professional hands",
-            "consultation": "Consultation",
-            "airflow": "AirFlow cleaning",
-            "filling": "Filling",
-            "implant": "Implant",
-            "veneers": "Veneers",
-            "braces": "Braces",
-            "calculate": "Calculate cost",
-            "whatsapp_title": "Book in WhatsApp",
-            "cases": "Cases",
-            "instagram": "Instagram",
-            "location_title": "Location",
-            "address": "Address",
-            "hours": "Working hours",
-            "phone": "Contact",
-            "language_az": "AZ",
-            "language_ru": "RU",
-            "language_en": "EN",
-            "implants": ["Implants", "Импланты", "Implants"],
-            "veneers": ["Veneers", "Виниры", "Veneers"],
-            "ortho": ["Orthodontics", "Ортодонтия", "Orthodontics"],
-            "therapy": ["Therapeutic", "Терапия", "Therapy"],
-            "implant_single": ["Single implant — 2800 ₼", "Единственный имплант — 2800 ₼", "Single implant — 2800 ₼"],
-            "implant_bridge": ["Implant bridge — 4800 ₼", "Имplant мост — 4800 ₼", "Implant bridge — 4800 ₼"],
-            "veneer_composite": ["Composite veneers — 350 ₼", "Композитные виниры — 350 ₼", "Composite veneers — 350 ₼"],
-            "veneer_porcelain": ["Porcelain veneers — 950 ₼", "Керамические виниры — 950 ₼", "Porcelain veneers — 950 ₼"],
-            "braces_metal": ["Metal braces — 1800 ₼", "Металлические бреши — 1800 ₼", "Metal braces — 1800 ₼"],
-            "braces_ceramic": ["Ceramic braces — 2400 ₼", "Керамические бреши — 2400 ₼", "Ceramic braces — 2400 ₼"],
-            "consultation": ["Consultation — 45 ₼", "Консультация — 45 ₼", "Consultation — 45 ₼"],
-            "airflow": ["AirFlow cleaning — 120 ₼", "AirFlow чистка — 120 ₼", "AirFlow cleaning — 120 ₼"],
-            "filling": ["Filling — 85 ₼", "Пломбирование — 85 ₼", "Filling — 85 ₼"],
-                    };
-
-        let currentLang = 'az';
-
-        function switchLang(lang) {
-            currentLang = lang;
-            document.querySelectorAll('[data-lang]').forEach(el => {
-                el.textContent = i18n[lang][el.dataset.lang];
-            });
-            document.querySelectorAll('.cat-option').forEach(el => {
-                el.textContent = i18n[lang][el.dataset.cat];
-            });
-            document.querySelectorAll('.proc-option').forEach(el => {
-                el.textContent = i18n[lang][el.data.proc];
-            });
-        }
-
-        // Category select handler
-        document.getElementById('category-select').addEventListener('change', function() {
-            const selected = this.value;
-            this.nextElementSibling.disabled = !selected;
-            if (selected) {
-                const procSelect = this.nextElementSibling;
-                procSelect.innerHTML = '<option value="">Seçin...</option>';
-                const catId = selected;
-                const catProcedures = {
-                    implants: [
-                        {"value": "implant_single", "text": i18n[lang]["implant_single"] + ""},
-                        {"value": "implant_bridge", "text": i18n[lang]["implant_bridge"] + ""}
-                    ],
-                    veneers: [
-                        {"value": "veneer_composite", "text": i18n[lang]["veneer_composite"] + ""},
-                        {"value": "veneer_porcelain", "text": i18n[lang]["veneer_porcelain"] + ""}
-                    ],
-                    ortho: [
-                        {"value": "braces_metal", "text": i18n[lang]["braces_metal"] + ""},
-                        {"value": "braces_ceramic", "text": i18n[lang]["braces_ceramic"] + ""}
-                    ],
-                    therapy: [
-                        {"value": "consultation", "text": i18n[lang]["consultation"] + ""},
-                        {"value": "airflow", "text": i18n[lang]["airflow"] + ""},
-                        {"value": "filling", "text": i18n[lang]["filling"] + ""}
-                    ]
-                };
-                if (catProcedures[catId]) {
-                    catProcedures[catId].forEach(p => {
-                        const opt = document.createElement('option');
-                        opt.value = p.value;
-                        opt.textContent = p.text;
-                        procSelect.appendChild(opt);
-                    })
-                }
-                procSelect.disabled = false;
-            }
-        });
-
-        // Procedure select handler - update total
-        document.getElementById('procedure-select').addEventListener('change', function() {
-            if (this.value) {
-                const match = this.textContent.match(/(\d[\s₼]*)+/);
-                const numericTotal = match ? parseFloat(match[0].replace(/[^0-9]/g, '')) : 0;
-                document.querySelector('.total').textContent = 'Toplam: ' + numericTotal + ' ₼';
-            }
-        });
-
-        // Material select handler (bonus field)
-        document.getElementById('material-select').addEventListener('change', function() {
-            if (this.value) {
-                const match = this.textContent.match(/(\d[\s₼]*)+/);
-                const numericTotal = match ? parseFloat(match[0].replace(/[^0-9]/g, '')) : 0;
-                document.querySelector('.total').textContent = 'Toplam: ' + numericTotal + ' ₼';
-            }
-        });
-
-        // WhatsApp button
-        document.querySelector('.calc-book-btn').addEventListener('click', function() {
-            const total = parseFloat(document.querySelector('.total').textContent.replace(/[^0-9]/g, '')) || 0;
-            const text = 'Salam! Mən stomatologiya haqqında məlumat istəyirəm. Məbləq: ' + total + ' ₼. İlə contacting: +994 50 555 33 22';
-            window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
-        });
-
-        // Language switcher
-        document.querySelectorAll('#lang-switcher button').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('#lang-switcher button').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                switchLang(btn.dataset.lang);
-            });
-        });
-
-            </script>
-
-    <script>
-        // Auto rotate cases every 8s
-        const cases = document.querySelectorAll('.case-card');
-        let caseIndex = 0;
-        setInterval(() => {
-            cases.forEach((c, i) => c.style.opacity = i === caseIndex ? '1' : '0.5');
-            caseIndex = (caseIndex + 1) % cases.length;
-        }, 8000);
-    </script>
-
-</body>
-</html>
+</script></body></html>
